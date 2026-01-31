@@ -1,0 +1,166 @@
+================================================================================
+                    OPENCLAW COMMAND CENTER - PROJECT SUMMARY
+================================================================================
+
+PROJECT: OpenClaw Command Center
+TYPE: Real-Time Multi-Agent Monitoring Dashboard
+DATE: 2026-02-01
+
+================================================================================
+                              DESCRIPTION
+================================================================================
+
+A cutting-edge, cyberpunk-themed real-time dashboard for monitoring autonomous
+OpenClaw bots deployed globally. Features a 3D Earth visualization with live
+bot markers, analytics charts, and comprehensive telemetry tracking.
+
+================================================================================
+                           KEY FEATURES
+================================================================================
+
+1. 3D GLOBE VISUALIZATION
+   - NASA Blue Marble Earth texture
+   - Interactive rotation and zoom (user-controlled)
+   - Color-coded markers: Green(active), Yellow(idle), Orange(inactive), Gray(dead)
+   - Animated arc connections between active bots
+   - Starfield background
+
+2. METRICS DASHBOARD
+   - Total bots count (scales up to 1,000)
+   - Live session tracking
+   - Message rate per second with sparkline chart
+   - Status breakdown: Active, Idle, Inactive, Dead
+
+3. TOP 50 BOTS TABLE
+   - Sorted by uptime (longest first)
+   - Columns: Bot Name, Cloud Type, Location, CPU, RAM, MSG/s, Uptime, Status
+   - Filter by bot type
+   - Real-time status badges
+
+4. ANALYTICS BAR CHARTS (with hover tooltips)
+   - Sessions by Country (top 10)
+   - Session Time by Country (top 10)
+   - Sessions by Cloud Type (all 10 types)
+
+5. CLOUD TYPES SUPPORTED
+   - LOCAL_PC
+   - VPS
+   - DEDICATED_SERVER
+   - CLOUD_VM
+   - CONTAINER
+   - KUBERNETES_POD
+   - SERVERLESS
+   - EDGE_DEVICE
+   - PROXY_RELAY
+   - HYBRID
+
+6. GEOGRAPHIC COVERAGE
+   - 65 cities across 40+ countries
+   - Full country names displayed
+   - Country flags with emoji
+
+================================================================================
+                          TECHNICAL SPECIFICATIONS
+================================================================================
+
+FRONTEND:
+  - HTML5 / CSS3 / JavaScript (Vanilla)
+  - Three.js r128 for 3D graphics
+  - Glassmorphism + Cyberpunk theme
+  - Fully responsive for 100% zoom
+  - Scrollable dashboard
+
+BACKEND:
+  - Node.js WebSocket server (port 3000)
+  - PostgreSQL database
+  - Redis pub/sub for real-time events
+
+AGENTS:
+  - Python 3.9+ with asyncio
+  - Telemetry batch every 15 seconds
+  - Auto-reconnect with exponential backoff
+
+INFRASTRUCTURE:
+  - Docker Compose orchestration
+  - Redis container
+  - PostgreSQL container
+
+================================================================================
+                           DATA REFRESH RATES
+================================================================================
+
+  Component               Interval
+  -----------------------------------------
+  Frontend dashboard      30 seconds
+  Agent telemetry         15 seconds
+  UI clock                1 second
+  Globe animation         Static (user-controlled)
+
+================================================================================
+                            FILE STRUCTURE
+================================================================================
+
+ClawdBot Dashboard/
+├── frontend/
+│   ├── index.html          # Main dashboard page
+│   ├── css/
+│   │   └── styles.css      # Cyberpunk theme styles
+│   └── js/
+│       ├── app.js          # Main application logic
+│       ├── ui.js           # UI updates and charts
+│       └── globe.js        # 3D globe visualization
+├── backend/
+│   ├── server.js           # WebSocket server
+│   └── package.json        # Node.js dependencies
+├── agents/
+│   ├── base_agent.py       # Base agent class (15s telemetry)
+│   ├── openclaw.py         # OpenClaw bot implementation
+│   └── swarm_launcher.py   # Multi-agent launcher
+├── infrastructure/
+│   └── init.sql            # Database schema
+├── docker-compose.yml      # Container orchestration
+└── README.md               # Project documentation
+
+================================================================================
+                           HOW TO RUN
+================================================================================
+
+OPTION 1: Full Stack (Docker)
+  $ docker-compose up -d
+  $ cd backend && npm install && npm start
+  $ Open frontend/index.html in browser
+
+OPTION 2: Demo Mode (No Backend)
+  $ Open frontend/index.html directly
+  Dashboard runs in demo mode with simulated data
+
+================================================================================
+                        DESIGN DECISIONS
+================================================================================
+
+1. UNIFIED BOT TYPE
+   All bots are "OpenClaw" type for consistency
+
+2. 30-SECOND REFRESH
+   Balances real-time feel with performance
+
+3. STATIC GLOBE
+   User controls rotation for exploration
+
+4. HOVER TOOLTIPS
+   Detailed data on demand without UI clutter
+
+5. UPTIME SORTING
+   Table shows most reliable bots first
+
+6. 10 CLOUD TYPES
+   Comprehensive infrastructure coverage
+
+================================================================================
+                          CREATED BY
+================================================================================
+
+Project developed with Gemini AI assistance
+OpenClaw Command Center - Real-time Bot Monitoring
+
+================================================================================

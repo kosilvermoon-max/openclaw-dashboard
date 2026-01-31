@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenClaw Command Center | Real-Time Agent Dashboard</title>
+    <meta
+      name="description"
+      content="OpenClaw autonomous agent platform with real-time 3D global visualization"
+    />
+
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <link rel="stylesheet" href="css/styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Main Container -->
+    <div class="dashboard-container">
+      <!-- Header -->
+      <header class="header">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <h1>OPENCLAW</h1>
+          <span class="subtitle">COMMAND CENTER</span>
+        </div>
+        <div class="header-stats">
+          <div class="connection-status" id="connection-status">
+            <span class="status-dot"></span>
+            <span class="status-text">LIVE</span>
+          </div>
+          <div class="current-time" id="current-time"></div>
+        </div>
+      </header>
+
+      <!-- Main Grid -->
+      <main class="main-grid">
+        <!-- 3D Globe Section -->
+        <section class="globe-section glass-panel">
+          <div class="panel-header">
+            <h2><span class="icon">🌍</span> GLOBAL BOT NETWORK</h2>
+            <div class="panel-controls">
+              <button class="btn-icon" id="btn-reset-view" title="Reset View">
+                ⟲
+              </button>
+              <button class="btn-icon" id="btn-toggle-arcs" title="Toggle Arcs">
+                ◌
+              </button>
+            </div>
+          </div>
+          <div id="globe-container" class="globe-container"></div>
+          <div class="globe-legend">
+            <span class="legend-item"><span class="dot active"></span> Active</span>
+            <span class="legend-item"><span class="dot idle"></span> Idle</span>
+            <span class="legend-item"><span class="dot inactive"></span> Inactive</span>
+            <span class="legend-item"><span class="dot dead"></span> Dead</span>
+          </div>
+        </section>
+
+        <!-- Metrics Panel -->
+        <section class="metrics-section">
+          <div class="metric-card glass-panel">
+            <div class="metric-icon">🤖</div>
+            <div class="metric-value" id="metric-total">0</div>
+            <div class="metric-label">TOTAL BOTS</div>
+          </div>
+          <div class="metric-card glass-panel active">
+            <div class="metric-icon">✓</div>
+            <div class="metric-value" id="metric-active">0</div>
+            <div class="metric-label">ACTIVE</div>
+            <div class="metric-bar">
+              <div class="bar-fill" id="bar-active"></div>
+            </div>
+          </div>
+          <div class="metric-card glass-panel idle">
+            <div class="metric-icon">⏸</div>
+            <div class="metric-value" id="metric-idle">0</div>
+            <div class="metric-label">IDLE</div>
+            <div class="metric-bar">
+              <div class="bar-fill" id="bar-idle"></div>
+            </div>
+          </div>
+          <div class="metric-card glass-panel inactive">
+            <div class="metric-icon">⚠</div>
+            <div class="metric-value" id="metric-inactive">0</div>
+            <div class="metric-label">INACTIVE</div>
+            <div class="metric-bar">
+              <div class="bar-fill" id="bar-inactive"></div>
+            </div>
+          </div>
+          <div class="metric-card glass-panel dead">
+            <div class="metric-icon">✕</div>
+            <div class="metric-value" id="metric-dead">0</div>
+            <div class="metric-label">DEAD</div>
+            <div class="metric-bar">
+              <div class="bar-fill" id="bar-dead"></div>
+            </div>
+          </div>
+          <div class="metric-card glass-panel sessions">
+            <div class="metric-icon">🔗</div>
+            <div class="metric-value" id="metric-sessions">0</div>
+            <div class="metric-label">LIVE SESSIONS</div>
+          </div>
+          <div class="metric-card glass-panel throughput">
+            <div class="metric-icon">📊</div>
+            <div class="metric-value" id="metric-msgrate">0</div>
+            <div class="metric-label">MSG/SEC</div>
+            <div class="sparkline" id="sparkline-msgrate"></div>
+          </div>
+        </section>
+
+        <!-- Top 50 Bots Table -->
+        <section class="table-section glass-panel">
+          <div class="panel-header">
+            <h2><span class="icon">📋</span> TOP 50 BOTS BY UPTIME</h2>
+            <div class="table-filters">
+              <select id="filter-type" class="filter-select">
+                <option value="all">All Bots</option>
+                <option value="openclaw">OpenClaw</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="bots-table" id="bots-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Bot Name</th>
+                  <th>Cloud Type</th>
+                  <th>Location</th>
+                  <th>CPU</th>
+                  <th>RAM</th>
+                  <th>MSG/s</th>
+                  <th>Uptime</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="bots-tbody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Analytics Charts Section -->
+        <section class="charts-section">
+          <!-- Sessions by Country Chart -->
+          <div class="chart-panel glass-panel">
+            <div class="panel-header">
+              <h2><span class="icon">🗺️</span> SESSIONS BY COUNTRY</h2>
+            </div>
+            <div class="chart-container" id="chart-country-sessions">
+              <!-- Bar chart populated by JS -->
+            </div>
+          </div>
+
+          <!-- Session Time by Country Chart -->
+          <div class="chart-panel glass-panel">
+            <div class="panel-header">
+              <h2><span class="icon">⏱️</span> SESSION TIME BY COUNTRY</h2>
+            </div>
+            <div class="chart-container" id="chart-country-time">
+              <!-- Bar chart populated by JS -->
+            </div>
+          </div>
+
+          <!-- Cloud Type Distribution Chart -->
+          <div class="chart-panel glass-panel">
+            <div class="panel-header">
+              <h2><span class="icon">☁️</span> SESSIONS BY CLOUD TYPE</h2>
+            </div>
+            <div class="chart-container" id="chart-cloud-type">
+              <!-- Bar chart populated by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section class="timeline-section glass-panel">
+          <div class="panel-header">
+            <h2><span class="icon">📈</span> SESSION TIMELINE</h2>
+            <div class="timeline-controls">
+              <button class="btn-sm" id="btn-zoom-in">+</button>
+              <button class="btn-sm" id="btn-zoom-out">−</button>
+            </div>
+          </div>
+          <div class="timeline-container" id="timeline-container">
+            <div class="timeline-track" id="timeline-track">
+              <!-- Events populated by JS -->
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bot Details Tooltip -->
+      <div id="bot-tooltip" class="bot-tooltip hidden">
+        <div class="tooltip-header">
+          <span class="tooltip-name" id="tooltip-name">Bot Name</span>
+          <span class="tooltip-status" id="tooltip-status">Active</span>
+        </div>
+        <div class="tooltip-body">
+          <div class="tooltip-row">
+            <span class="label">Cloud Type:</span>
+            <span class="value" id="tooltip-type">CLOUD_VM</span>
+          </div>
+          <div class="tooltip-row">
+            <span class="label">Location:</span>
+            <span class="value" id="tooltip-country">🇺🇸 United States</span>
+          </div>
+          <div class="tooltip-row">
+            <span class="label">Uptime:</span>
+            <span class="value" id="tooltip-uptime">12h 34m</span>
+          </div>
+          <div class="tooltip-row">
+            <span class="label">Messages:</span>
+            <span class="value" id="tooltip-msgrate">42/sec</span>
+          </div>
+          <div class="tooltip-row">
+            <span class="label">CPU:</span>
+            <span class="value" id="tooltip-cpu">45%</span>
+          </div>
+          <div class="tooltip-row">
+            <span class="label">RAM:</span>
+            <span class="value" id="tooltip-ram">62%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/globe.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

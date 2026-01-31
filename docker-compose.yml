@@ -1,0 +1,69 @@
+version: "3.8"
+
+services:
+  # Redis - Hot state storage & pub/sub
+  redis:
+    image: redis:7-alpine
+    container_name: clawbot-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # PostgreSQL - Cold state storage
+  postgres:
+    image: postgres:15-alpine
+    container_name: clawbot-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: clawbot
+      POSTGRES_USER: clawbot
+      POSTGRES_PASSWORD: clawbot123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clawbot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Backend - Node.js WebSocket server
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: clawbot-backend
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      REDIS_URL: redis://redis:6379
+      PG_HOST: postgres
+      PG_PORT: 5432
+      PG_DATABASE: clawbot
+      PG_USER: clawbot
+      PG_PASSWORD: clawbot123
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+  postgres_data:
+
+networks:
+  default:
+    name: clawbot-network

@@ -1,0 +1,23 @@
+{
+  "name": "clawbot-backend",
+  "version": "1.0.0",
+  "description": "ClawBot Multi-Agent Platform Backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "ws": "^8.14.2",
+    "redis": "^4.6.10",
+    "pg": "^8.11.3",
+    "uuid": "^9.0.1",
+    "geoip-lite": "^1.4.7",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
